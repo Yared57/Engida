@@ -6,10 +6,12 @@ import hotelRouter from './routes/hotels.js'
 import roomRouter from './routes/rooms.js'
 import userRouter from './routes/users.js'
 import cookieParser from 'cookie-parser';
+import cors from "cors"
 
 const app = express();
 app.use(cookieParser())
 app.use(express.json())
+app.use(cors())
 
 const uri='mongodb://localhost:27017/Hotels'
 const connect=async ()=>{

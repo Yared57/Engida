@@ -44,3 +44,41 @@ export const getAllHotels=async (req,res,next)=>{
        next(err)
     }
 }
+export const getbycity=async (req,res,next)=>{
+     try{
+        const city=req.query.city
+        const Hotel=await Hotels.find({city:city})
+        res.status(200).json({success:true,Data:Hotel})
+    }catch(err){
+       next(err)
+    }
+}
+export const countbycities=async (req,res,next)=>{
+     try{
+        const cities=req.query.cities.split(",")
+        const list =await Promise.all(cities.map(city=>{
+            return Hotels.countDocuments({city:city})
+        }))
+        res.status(200).json({success:true,Data:list})
+    }catch(err){
+       next(err)
+    }
+}
+export const getbytype=async (req,res,next)=>{
+     try{
+        const type=req.query.type
+        const Hotel=await Hotels.find({city:city})
+        res.status(200).json({success:true,Data:Hotel})
+    }catch(err){
+       next(err)
+    }
+}
+export const getbyTags=async (req,res,next)=>{
+     try{
+        const {type,city,minprice}=req.query
+        const Hotel=await Hotels.find({type:type,city:city,cheapestPrice:{$lte:minprice || 99999999}})
+        res.status(200).json({success:true,Data:Hotel})
+    }catch(err){
+       next(err)
+    }
+}
