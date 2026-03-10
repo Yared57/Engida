@@ -37,8 +37,9 @@ export const getHotel=async (req,res,next)=>{
         }
 }
 export const getAllHotels=async (req,res,next)=>{
+    const {min,max}=req.query
      try{
-        const Hotel=await Hotels.find()
+        const Hotel=await Hotels.find({featured:req.query.featured,cheapestPrice:{$gt:min ||1, $lt:max || 99999}}).limit(req.query.limit)
         res.status(200).json({success:true,Data:Hotel})
     }catch(err){
        next(err)
@@ -73,6 +74,23 @@ export const getbytype=async (req,res,next)=>{
        next(err)
     }
 }
+export const countbytype=async (req,res,next)=>{
+     try{
+      if(!req.query.type){
+        next(error(400,"Corrupt Query"))
+      }
+        const types=req.query.type.split(",")
+        const list=await Promise.all(types.map(async type=>{
+            const count=await Hotels.countDocuments({type:type})
+            return {type:type,count:count}
+        }))
+        res.status(200).json({success:true,Data:list})
+        
+    }catch(err){
+       next(err)
+    }
+}
+
 export const getbyTags=async (req,res,next)=>{
      try{
         const {type,city,minprice}=req.query
