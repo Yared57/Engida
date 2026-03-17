@@ -12,7 +12,7 @@ const PropertyList = () => {
   return (
     
     <div className="pList">
-      {loading ? "Loaing":<> {data ?images.map((img,ind)=><div className="pListItem">
+      {loading ? "Loaing":<> {data ?images.map((img,ind)=><div key={ind} className="pListItem">
         <img
           src={img}
           alt=""
