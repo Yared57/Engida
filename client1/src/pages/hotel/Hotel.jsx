@@ -11,10 +11,19 @@ import {
   faCircleXmark,
   faLocationDot,
 } from "@fortawesome/free-solid-svg-icons";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { SearchContext } from "../../context/SearchContext";
 
 const Hotel = () => {
+  const {dates}=useContext(SearchContext)
+  console.log(dates)
+  const MillisecondsPerDay=1000*60*60*24
+  function dayDifference(date1,date2){
+   const timeDiff=Math.abs(date2.getTime()-date1.getTime())
+    const diffDAys=Math.ceil(timeDiff/MillisecondsPerDay)
+    return diffDAys
+  }
   const location=useLocation()
   const id=location.pathname.split("/")[2]
   const [slideNumber, setSlideNumber] = useState(0);
@@ -76,7 +85,7 @@ const Hotel = () => {
               onClick={() => handleMove("l")}
             />
             <div className="sliderWrapper">
-              <img src={data.images[slideNumber].src} alt="" className="sliderImg" />
+              <img src={data.images[slideNumber]?.src} alt="" className="sliderImg" />
             </div>
             <FontAwesomeIcon
               icon={faCircleArrowRight}

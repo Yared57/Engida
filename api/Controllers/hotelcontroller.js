@@ -36,24 +36,23 @@ export const getHotel=async (req,res,next)=>{
             next(err)
         }
 }
-export const getAllHotels=async (req,res,next)=>{
-    const {min,max}=req.query
+export const getHotels=async (req,res,next)=>{
+    const {min,max,city,featured,limit}=req.query
+    let query={}
+    if (city) query.city=city
+    if (featured) query.featured=featured
+    query.cheapestPrice={
+        $gt:parseInt(min) || 1,
+        $lt:parseInt(max) || 99999
+    }
      try{
-        const Hotel=await Hotels.find({featured:req.query.featured,cheapestPrice:{$gt:min ||1, $lt:max || 99999}}).limit(req.query.limit)
+        const Hotel=await Hotels.find(query).limit(parseInt(limit))
         res.status(200).json({success:true,Data:Hotel})
     }catch(err){
        next(err)
     }
 }
-export const getbycity=async (req,res,next)=>{
-     try{
-        const city=req.query.city
-        const Hotel=await Hotels.find({city:city})
-        res.status(200).json({success:true,Data:Hotel})
-    }catch(err){
-       next(err)
-    }
-}
+
 export const countbycities=async (req,res,next)=>{
      try{
         const cities=req.query.cities.split(",")
