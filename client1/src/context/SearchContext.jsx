@@ -28,7 +28,7 @@ export const SearchContextProvider=({children})=>{
         <SearchContext.Provider 
         value={{city:state.city,
         dates:state.dates,
-        option:state.options
+        options:state.options
         ,dispatch}}>
             {children}
         </SearchContext.Provider>
