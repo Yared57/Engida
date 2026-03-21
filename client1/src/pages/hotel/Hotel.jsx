@@ -4,6 +4,7 @@ import Navbar from "../../components/navbar/Navbar";
 import Header from "../../components/header/Header";
 import MailList from "../../components/mailList/MailList";
 import Footer from "../../components/footer/Footer";
+import { Reserve } from "../../reserve/Reserve";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCircleArrowLeft,
@@ -12,34 +13,41 @@ import {
   faLocationDot,
 } from "@fortawesome/free-solid-svg-icons";
 import { useContext, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { SearchContext } from "../../context/SearchContext";
+import { AuthContext } from "../../context/AuthContext";
 
 const Hotel = () => {
+  const {user}=useContext(AuthContext)
   const {dates,options}=useContext(SearchContext)
-  console.log(dates)
-
-
-function dayDifference(date1, date2) {
- 
-   const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
-  const d1 = new Date(date1);
-  const d2 = new Date(date2);
-
-  const timeDiff = Math.abs(d2.getTime() - d1.getTime());
-  return Math.ceil(timeDiff / MILLISECONDS_PER_DAY);
-}
-  console.log(dates)
+  const navigate=useNavigate()
   const startDate=dates[0]?.startDate
   const endDate=dates[0]?.endDate
-  console.log(startDate,endDate)
-
   const staydays=dayDifference(endDate,startDate)+1
   const location=useLocation()
   const id=location.pathname.split("/")[2]
   const [slideNumber, setSlideNumber] = useState(0);
   const [open, setOpen] = useState(false);
+   const [openModal, setOpenModal] = useState(false);
   const {data,error,loading}=useFetch(`http://localhost:5000/api/hotel/${id}`)
+
+  function dayDifference(date1, date2) {
+ 
+    const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
+    const d1 = new Date(date1);
+    const d2 = new Date(date2);
+
+    const timeDiff = Math.abs(d2.getTime() - d1.getTime());
+    return Math.ceil(timeDiff / MILLISECONDS_PER_DAY);
+  }
+   const handleClick=()=>{
+    if(user){
+        setOpenModal(true)
+    }
+    else{
+      navigate("/login")
+    }
+  }
 
   const handleOpen = (i) => {
     setSlideNumber(i);
@@ -57,6 +65,7 @@ function dayDifference(date1, date2) {
 
     setSlideNumber(newSlideNumber)
   };
+ 
 
   return (
     <div>
@@ -126,13 +135,14 @@ function dayDifference(date1, date2) {
               <h2>
                 <b>${staydays*data.cheapestPrice}</b> ({staydays} nights)
               </h2>
-              <button>Reserve or Book Now!</button>
+              <button onClick={handleClick}>Reserve or Book Now!</button>
             </div>
           </div>
         </div>
         <MailList />
         <Footer />
       </div>}
+      {openModal && <Reserve setOpen={setOpenModal} hotelId={id}/>}
     </div>
   );
 };

@@ -1,0 +1,47 @@
+[33mcommit fae61b03c23ea3536f89fdbc19654dc22bc36714[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Sat Mar 21 12:23:18 2026 +0300
+
+    Added a basic login page
+
+[33mcommit 7906010f158a2ffce95e96faaec5dc85687eec0f[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Sat Mar 21 10:19:45 2026 +0300
+
+    Authentication context
+
+[33mcommit 08eafa9120538fde8adce4b96fb32fb06d9bd56d[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Sat Mar 21 09:54:43 2026 +0300
+
+    added SearchContext
+
+[33mcommit fb1b2e793a68b99e9b0d86817988247495e3ddb9[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Fri Mar 20 14:06:58 2026 +0300
+
+    addes in a global state managment for date
+
+[33mcommit 279d25ff52c1975d37e3520f9282e7b6e31ee1c6[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Tue Mar 17 20:33:32 2026 +0300
+
+    added Hotel Search Based On ID
+
+[33mcommit bd0991ad427956e237e4ba8f940de64c86dd28c5[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Tue Mar 10 22:19:17 2026 +0300
+
+    Added price,Location,and Property filtering
+
+[33mcommit 79ad4ff883b45f40d917e11095803c6f08500cd5[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Sat Mar 7 10:40:28 2026 +0300
+
+    added starter react code
+
+[33mcommit d740adc297413fddaf712466c41284c5db4a4c58[m
+Author: Yared <yaredforwork@gmail.com>
+Date:   Wed Mar 4 10:19:44 2026 +0300
+
+    Backend firstPhase

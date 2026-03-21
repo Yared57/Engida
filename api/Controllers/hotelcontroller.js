@@ -1,4 +1,5 @@
 import Hotels from "../models/Hotels.js"
+import Rooms from "../models/Rooms.js"
 import { error } from "../utils/error.js"
 export const createHotel=async (req,res,next)=>{
      try {
@@ -97,5 +98,16 @@ export const getbyTags=async (req,res,next)=>{
         res.status(200).json({success:true,Data:Hotel})
     }catch(err){
        next(err)
+    }
+}
+export const getHotelRooms=async(req,res,next)=>{
+    try{
+        const hotel=await Hotels.findById(req.params.id)
+        const list=await Promise.all(hotel.rooms.map(room=>{
+            return Rooms.findById(room)
+        }))
+        res.status(200).json({success:true,Data:list,MSG:"Successfully fetched Hotel Rooms"})
+    }catch(err){
+        next(err)
     }
 }

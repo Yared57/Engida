@@ -1,27 +1,63 @@
-.navbar{
+.navbar {
   height: 50px;
-  background-color: #003580;
+  background-color: #003580; /* Ensures the blue bar stays visible */
   display: flex;
   justify-content: center;
+  align-items: center; /* Vertically centers the container */
 }
 
-.navContainer{
+.navContainer {
   width: 100%;
   max-width: 1024px;
   color: white;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between; /* Pushes Logo to left, User to right */
+  padding: 0 20px; /* Prevents text from touching the screen edges */
 }
 
-.logo{
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* Fixes the user section alignment */
+.navUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userIconContainer {
+  width: 28px;
+  height: 28px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevents the circle from squishing */
+}
+
+.defaultAvatar {
+  width: 20px;
+  height: 20px;
+  color: #003580; /* Blue icon inside white circle */
+}
+
+.username {
   font-weight: 500;
+  font-size: 14px;
+  color: white;
 }
 
-.navButton{
+/* Original buttons styling */
+.navButton {
   margin-left: 20px;
   border: none;
   padding: 5px 10px;
   cursor: pointer;
   color: #003580;
+  background-color: white;
+  font-weight: 500;
 }
