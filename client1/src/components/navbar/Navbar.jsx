@@ -1,16 +1,21 @@
 import { useContext } from "react"
 import "./navbar.css"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { AuthContext } from "../../context/AuthContext"
+import { SearchContext } from "../../context/SearchContext"
 
 const Navbar = () => {
-  const { user } = useContext(AuthContext)
-  
+  const navigate=useNavigate()
+  const { user,dispatch } = useContext(AuthContext)
+  const handleClick=()=>{
+     dispatch({type:"LOGOUT"})
+      navigate("/login");
+  } 
   return (
     <div className="navbar">
       <div className="navContainer">
         <Link to="/" style={{ color: "inherit", textDecoration: "none" }}>
-          <span className="logo">lamabooking</span>
+          <span className="logo">እንግዳ</span>
         </Link>
 
         {user ? (
@@ -23,11 +28,12 @@ const Navbar = () => {
             <span className="username">
               {user.Data?.username || user.username}
             </span>
+            <button onClick={handleClick}> Sign Out</button>
           </div>
         ) : (
           <div className="navItems">
-            <button className="navButton">Register</button>
-            <button className="navButton">Login</button>
+            <Link to="/register"><button className="navButton">Register</button></Link>
+            <Link to="/login"><button className="navButton">Login</button></Link>
           </div>
         )}
       </div>
