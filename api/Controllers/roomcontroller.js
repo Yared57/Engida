@@ -31,6 +31,20 @@ export const updateRoom=async (req,res,next)=>{
         next(err)
     }
 }
+export const updateRoomAvaliablity=async (req,res,next)=>{
+
+    try{
+       await Room.updateOne({"roomNumber._id":req.params.id},
+        {
+        $push:{
+            "roomNumber.$.unavailableDates": req.body.dates
+        }
+        })
+     res.status(200).json({success:true,MSG:"Successfully Updated The avialbilty of this room"})
+    }catch(err){
+        next(err)
+    }
+}
 export const deleteRoom=async (req,res,next)=>{
     const roomID=req.params.roomid
     const hotelID=req.params.hotelid

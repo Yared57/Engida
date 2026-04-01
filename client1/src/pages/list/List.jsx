@@ -10,7 +10,6 @@ import useFetch from "../../hooks/useFetch";
 const List = () => {
 
   const location = useLocation();
-  console.log(location)
   const [destination, setDestination] = useState(location.state.destination);
   const [dates, setDates] = useState(location.state.dates);
   const [openDate, setOpenDate] = useState(false);

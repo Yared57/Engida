@@ -4,6 +4,7 @@ import useFetch from "../../hooks/useFetch"
 import { faCircleXmark } from "@fortawesome/free-solid-svg-icons"
 import { useContext, useState } from "react";
 import {SearchContext} from "../../context/SearchContext"
+import axios from "axios";
 export const Reserve = ({ setOpen, hotelId }) => {
   const [selectedRooms,setSelectedRooms]=useState([])
   const { data, loading, error } = useFetch(`http://localhost:5000/api/hotel/room/${hotelId}`);
@@ -35,8 +36,22 @@ const isAvailable=(roomNumber)=>{
     return !isFound
 }
 
-  const handleClick=()=>{
+  const handleClick= async ()=>{
+      try{
+          const results=await Promise.all(selectedRooms.map(roomID=>{
+          return axios.patch(`http://localhost:5000/api/rooms/availabilty/${roomID}`,
+              {dates:allDates}
+          )
+    
+          }))
+        const allSuccessful=results.every(res=>res.data.success)
+        if(allSuccessful){
+          alert("Successfully Booked A Room")
+        }
+        setOpen(false)
+      }catch(err){
 
+      }
   }
   // ... (rest of your imports and functions)
 
