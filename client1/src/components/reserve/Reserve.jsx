@@ -5,7 +5,9 @@ import { faCircleXmark } from "@fortawesome/free-solid-svg-icons"
 import { useContext, useState } from "react";
 import {SearchContext} from "../../context/SearchContext"
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 export const Reserve = ({ setOpen, hotelId }) => {
+  const naviagete=useNavigate()
   const [selectedRooms,setSelectedRooms]=useState([])
   const { data, loading, error } = useFetch(`http://localhost:5000/api/hotel/room/${hotelId}`);
   const {dates}=useContext(SearchContext)
@@ -49,6 +51,7 @@ const isAvailable=(roomNumber)=>{
           alert("Successfully Booked A Room")
         }
         setOpen(false)
+        naviagete("/")
       }catch(err){
 
       }
