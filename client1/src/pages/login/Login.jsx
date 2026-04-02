@@ -20,7 +20,7 @@ export default function LoginPage(){
         try{
             const resData=await executePost(credentials)
             console.log(resData)
-            dispatch({type:"LOGIN_SUCCESS",payload:resData})
+            dispatch({type:"LOGIN_SUCCESS",payload:resData.Data})
             naviagate("/")
         }catch(err){
             dispatch({type:"LOGIN_FAILURE",payload:err.response?.data||"Login Failed"})

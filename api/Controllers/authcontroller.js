@@ -10,7 +10,10 @@ export const register=async (req,res,next)=>{
         const newUser=new User({
             username:req.body.username,
             email:req.body.email,
-            password:hashedpassword
+            password:hashedpassword,
+            country:req.body.country,
+            city:req.body.city,
+            phone:req.body.phone
         })
         await newUser.save()
         res.status(200).json({success:true,MSG:"Succesfully Registered a User"})
@@ -33,7 +36,7 @@ export const login=async (req,res,next)=>{
             const {password,isAdmin,...Data}=user._doc
             return res.cookie("access_token",token,{
                 httpOnly:true
-            }).status(200).json({success:true,MSG:"Succesfully Logged in",Data:Data})
+            }).status(200).json({success:true,MSG:"Succesfully Logged in",Data:Data,Admin:isAdmin})
         } 
         res.status(400).json({success:false,MSG:"Incorrect Password"})
         

@@ -83,7 +83,7 @@ const Header = ({ type }) => {
         </div>
         {type !== "list" && (
           <>
-          {!user?.success?<div>
+          {!user?<div>
             <h1 className="headerTitle">
               A lifetime of discounts? It's Genius.
             </h1>
