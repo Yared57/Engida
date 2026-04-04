@@ -67,7 +67,7 @@ function App() {
                 path="new"
                 element={
                   <ProtectedRoute>
-                     <New inputs={productInputs} title="Add New Product" />
+                    <New inputs={productInputs} title="Add New Product" />
                 </ProtectedRoute>
                }
               />

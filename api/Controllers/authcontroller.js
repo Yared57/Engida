@@ -35,7 +35,8 @@ export const login=async (req,res,next)=>{
                 ,process.env.JWT_SECRET_KEY)
             const {password,isAdmin,...Data}=user._doc
             return res.cookie("access_token",token,{
-                httpOnly:true
+                httpOnly:true,
+                path:"/"
             }).status(200).json({success:true,MSG:"Succesfully Logged in",Data:Data,Admin:isAdmin})
         } 
         res.status(400).json({success:false,MSG:"Incorrect Password"})
