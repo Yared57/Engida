@@ -1,13 +1,28 @@
 import "./datatable.scss";
 import { DataGrid } from "@mui/x-data-grid";
-import { userColumns, userRows } from "../../datatablesource";
-import { Link } from "react-router-dom";
+import { userColumns} from "../../datatablesource";
+import { Link, useLocation } from "react-router-dom";
 import useFetch from "../../hooks/useFetch"
-const Datatable = () => {
-  const {data,loading,error}=useFetch("http://localhost:5000/api/users")
+import { useEffect, useState } from "react";
+import axios from "axios";
+const Datatable = ({columns}) => {
+  const location=useLocation()
+  const path=location.pathname.split("/")[1]
+  const [list,setList]=useState()
+  const {data,loading,error}=useFetch(`http://localhost:5000/api/${path}`)
 
-  const handleDelete = (id) => {
-    //setData(data.filter((item) => item.id !== id));
+  useEffect(()=>{
+    setList(data)
+  },[data])  
+  const handleDelete = async (id) => {
+    try{
+     await axios.delete(`http://localhost:5000/api/${path}/${id}`,{withCredentials:true})
+     setData(data.filter((item) => item._id !== id));
+    }catch(err){
+
+    }
+    
+
   };
 
   const actionColumn = [
@@ -23,7 +38,7 @@ const Datatable = () => {
             </Link>
             <div
               className="deleteButton"
-              onClick={() => handleDelete(params.row.id)}
+              onClick={() => handleDelete(params.row._id)}
             >
               Delete
             </div>
