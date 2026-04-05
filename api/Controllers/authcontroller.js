@@ -13,7 +13,8 @@ export const register=async (req,res,next)=>{
             password:hashedpassword,
             country:req.body.country,
             city:req.body.city,
-            phone:req.body.phone
+            phone:req.body.phone,
+            img:req.body.img
         })
         await newUser.save()
         res.status(200).json({success:true,MSG:"Succesfully Registered a User"})

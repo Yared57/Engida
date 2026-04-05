@@ -9,7 +9,7 @@ import "./style/dark.scss";
 import { useContext } from "react";
 import { DarkModeContext } from "./context/darkModeContext";
 import { AuthContext } from "./context/AuthContext";
-import { hotelColumns, userColumns } from "./datatablesource";
+import { hotelColumns, userColumns,roomColumns } from "./datatablesource";
 
 function App() {
   const { darkMode } = useContext(DarkModeContext);
@@ -53,12 +53,32 @@ function App() {
                 }
               />
             </Route>
-            <Route path="hotels">
+            <Route path="rooms">
+              <Route index element={
+                <ProtectedRoute>
+                  <List columns={roomColumns}/>
+                </ProtectedRoute>
+                } />
+              <Route path=":roomId" element={
+                <ProtectedRoute>
+                  <Single />
+                </ProtectedRoute>
+                } />
+              <Route
+                path="new"
+                element={
+                  <ProtectedRoute>
+                  <New inputs={productInputs} title="Add New room" />
+                </ProtectedRoute>
+                }
+              />
+            </Route>
+            <Route path="hotel">
               <Route index element={
                 <ProtectedRoute>
                   <List columns={hotelColumns}/>
                 </ProtectedRoute>} />
-              <Route path=":productId" element={
+              <Route path=":hotelId" element={
                 <ProtectedRoute>
                   <Single />
                 </ProtectedRoute>
@@ -68,7 +88,7 @@ function App() {
                 path="new"
                 element={
                   <ProtectedRoute>
-                    <New inputs={productInputs} title="Add New Product" />
+                    <New inputs={productInputs} title="Add New Hotel" />
                 </ProtectedRoute>
                }
               />

@@ -10,7 +10,7 @@ const usePost = (url) => {
     setLoading(true);
 
     try {
-      const res = await axios.post(url, credentials
+      const res = await axios.post(url, credentials,
         {withCredentials:true}
       );
       setData(res.data);
