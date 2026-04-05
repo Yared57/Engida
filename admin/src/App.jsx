@@ -3,6 +3,8 @@ import Login from "./pages/login/Login";
 import List from "./pages/list/List";
 import Single from "./pages/single/Single";
 import New from "./pages/new/New";
+import NewHotel from "./pages/newHotel/NewHotel"
+import NewRoom from "./pages/newRoom/NewRoom";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { productInputs, userInputs } from "./formSource";
 import "./style/dark.scss";
@@ -68,7 +70,7 @@ function App() {
                 path="new"
                 element={
                   <ProtectedRoute>
-                  <New inputs={productInputs} title="Add New room" />
+                  <NewRoom/>
                 </ProtectedRoute>
                 }
               />
@@ -76,7 +78,7 @@ function App() {
             <Route path="hotel">
               <Route index element={
                 <ProtectedRoute>
-                  <List columns={hotelColumns}/>
+                  <List columns={roomColumns}/>
                 </ProtectedRoute>} />
               <Route path=":hotelId" element={
                 <ProtectedRoute>
@@ -88,7 +90,7 @@ function App() {
                 path="new"
                 element={
                   <ProtectedRoute>
-                    <New inputs={productInputs} title="Add New Hotel" />
+                    <NewHotel/>
                 </ProtectedRoute>
                }
               />

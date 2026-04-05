@@ -80,3 +80,11 @@ export const getallRooms=async (req,res,next)=>{
         next(err)
     }
 }
+export const getEveryRoom=async (req,res,next)=>{
+     try{
+        const room=await Room.find()
+        res.status(200).json({success:true,Data:room})
+    }catch(err){
+       next(err)
+    }
+}
