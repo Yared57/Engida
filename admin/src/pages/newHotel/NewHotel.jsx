@@ -15,11 +15,10 @@ const New = () => {
 
   const handleSelect = (e) => {
     const value = Array.from(e.target.selectedOptions, (option) => option.value);
-    setRooms(value); // This creates the flat array of IDs: ["id1", "id2"]
+    setRooms(value); 
   };
 
   const handleChange = (e) => {
-    // Fix: Convert 'featured' string value to a real Boolean for Mongoose
     const value = e.target.id === "featured" 
       ? e.target.value === "true" 
       : e.target.value;
@@ -31,7 +30,6 @@ const New = () => {
     e.preventDefault();
 
     try {
-      // Fix: Convert FileList to Array to allow mapping
       const list = await Promise.all(
         Object.values(files).map(async (file) => {
           const data = new FormData();
@@ -45,20 +43,18 @@ const New = () => {
         })
       );
 
-      // Fix: Structure data to match Hotelschema exactly
+
       const newHotel = { 
         ...info, 
         rooms, 
-        images: list // Renamed from 'photos' to 'images'
+        images: list 
       };
       
-      // If your input ID is 'price', manually map it here:
+    
       if (newHotel.price) {
         newHotel.cheapestPrice = newHotel.price;
         delete newHotel.price;
       }
-
-      // Using the singular path that successfully reached the server
       await axios.post("http://localhost:5000/api/hotel", newHotel, { withCredentials: true });
       alert("Hotel created successfully!");
     } catch (err) {
